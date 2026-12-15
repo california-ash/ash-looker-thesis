@@ -1,0 +1,41 @@
+# Poverty index: a Looker thesis, rebuilt
+
+**Live dashboard:** [US poverty index by county](https://claude.ai/artifact/1oe46KcRdJhHbHjMX2je9J)
+
+This started as my Spring 2018 thesis project: a poverty index built in Looker that compared poverty, income, rent and home values across US counties and zip codes. In 2026 I rebuilt it as a standalone dashboard with current Census Bureau data, keeping the dashboard designs from the original presentation.
+
+## What's in the dashboard
+
+- **Summary tiles:** the typical county's poverty rate, how many counties are at 20% or more, and how many improved since 2016.
+- **Rich Burg, Poor Burg:** look up any county and see its poverty rate, earnings, rent and home value.
+- **By Country:** a poverty-by-state map with the ten poorest and ten richest states.
+- **Every County:** a zoomable county heatmap you can color by poverty, change since 2016, child poverty, income, rent or home value.
+- **Poverty against cost and income:** a scatter plot of every county.
+- **Highest poverty counties:** a sortable table. Click a county to see how its rent changed over time.
+
+## What changed from 2018
+
+| | 2018 (Looker) | 2026 rebuild |
+|---|---|---|
+| Poverty and income | 2016-era public data | Census SAIPE 2025, compared with 2016 |
+| Rent, home value, earnings | Zip-level medians | American Community Survey 2020–2024 county figures |
+| Matching places | By county name, which mixed up same-named counties in different states | By FIPS code, a unique ID for each county |
+| Rent over time | — | ACS 5-year releases ending 2016 and 2019–2024 |
+| IRS zip code income | Included | Dropped, since zip codes don't line up with counties |
+
+## Repository layout
+
+- `*.lkml`: the original 2018 LookML project, kept as it was.
+- `rebuild/data/`: the cleaned datasets the dashboard uses.
+- `rebuild/scripts/`: the scripts that download and build them.
+  - `fetch.sh` downloads the raw Census files.
+  - `merge.py` and `csv.py` build the county table.
+  - `states.py` builds the state table.
+  - `rent.py` builds the rent history.
+  - `geo2.mjs` draws the map shapes.
+
+## Sources
+
+- U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE), 2016 and 2025.
+- U.S. Census Bureau, American Community Survey 5-year estimates, tables B01003, B17001, B19013, B20002, B25064 and B25077.
+- U.S. Census Bureau, 2024 cartographic boundary files (1:20,000,000).
