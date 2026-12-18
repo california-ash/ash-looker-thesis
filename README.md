@@ -6,12 +6,21 @@ This started as my Spring 2018 thesis project: a poverty index built in Looker t
 
 ## What's in the dashboard
 
+**The whole country**
 - **Summary tiles:** the typical county's poverty rate, how many counties are at 20% or more, and how many improved since 2016.
-- **Rich Burg, Poor Burg:** look up any county and see its poverty rate, earnings, rent and home value.
 - **By Country:** a poverty-by-state map with the ten poorest and ten richest states.
 - **Every County:** a zoomable county heatmap you can color by poverty, change since 2016, child poverty, income, rent or home value.
 - **Poverty against cost and income:** a scatter plot of every county.
-- **Highest poverty counties:** a sortable table. Click a county to see how its rent changed over time.
+- **Highest poverty counties:** a sortable table.
+
+**County dashboard (Rich Burg, Poor Burg)**
+Click a county on the map or in the table, or search for one, to open its own dashboard:
+- tiles for poverty, earnings, rent and home value, each with a plain-language explanation
+- poverty in 2016 against 2025
+- rent over time
+- side-by-side bars for six measures, against the typical US county
+
+Add up to four counties to compare them, each in its own color.
 
 ## What changed from 2018
 
@@ -26,7 +35,8 @@ This started as my Spring 2018 thesis project: a poverty index built in Looker t
 ## Repository layout
 
 - `*.lkml`: the original 2018 LookML project, kept as it was.
-- `rebuild/data/`: the cleaned datasets the dashboard uses.
+- `rebuild/dashboard/index.html`: the dashboard page itself. It runs inside Claude's dashboard runtime, which supplies the data loading and the `dash` and `d3` helpers, so it won't run on its own as a plain web page.
+- `rebuild/data/`: the cleaned datasets and pre-drawn map shapes the dashboard uses.
 - `rebuild/scripts/`: the scripts that download and build them.
   - `fetch.sh` downloads the raw Census files.
   - `merge.py` and `csv.py` build the county table.
