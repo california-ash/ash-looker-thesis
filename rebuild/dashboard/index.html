@@ -1,0 +1,976 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.pv{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.pv .hero{background:#5338bb;color:#fff;border-radius:var(--cds-radius);padding:var(--cds-pad-xl) var(--cds-pad-xl)}
+.pv .hero .eyebrow{font-size:var(--cds-font-size-caption);letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 var(--cds-gap-sm)}
+.pv .hero h1{font-family:var(--font-anthropic-sans);font-weight:600;font-size:clamp(28px,4.5vw,44px);line-height:1.1;margin:0;color:#fff}
+.pv .hero{text-align:center}
+.pv .hero .lede{color:#fff;opacity:.92;margin-left:auto;margin-right:auto}
+.pv .hero .muted{color:#fff;opacity:.75}
+.pv h2{font-size:clamp(20px,2.6vw,26px);font-weight:300;color:var(--color-fg-muted);text-align:center;margin:0 0 var(--cds-gap-xs)}
+.pv h3{font-size:var(--cds-font-size-heading);font-weight:300;color:var(--color-fg-muted);text-align:center;margin:0 0 var(--cds-gap-sm)}
+.pv .sub{text-align:center}
+.pv th.sortable{cursor:pointer;user-select:none}
+.pv th.sortable:hover{color:var(--color-fg)}
+.pv th.sortable::after{content:' \2195';opacity:.35}
+.pv th[aria-sort=ascending]::after{content:' \2191';opacity:1}
+.pv th[aria-sort=descending]::after{content:' \2193';opacity:1}
+.pv .lede{font-size:var(--cds-font-size-body);max-width:62ch;margin:var(--cds-gap-sm) 0 0;line-height:1.5}
+.pv .muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pv .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.pv .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);position:relative;min-width:0}
+.pv .big{font-family:var(--font-anthropic-sans);font-weight:300;font-size:clamp(30px,4vw,44px);line-height:1.1;color:var(--color-fg-muted);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0}
+.pv .tiles .card{text-align:center}
+.pv .lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--cds-gap-sm)}
+.pv .lk .tile{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg) var(--cds-pad-md);text-align:center;min-width:0}
+.pv .lk .tile.wide{grid-column:1/-1}
+.pv .lk .val{font-weight:300;font-size:clamp(30px,4.6vw,52px);line-height:1.1;color:var(--color-fg-muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pv .lk .lab{font-weight:300;font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin-top:var(--cds-gap-xs)}
+.pv .finder{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;margin:var(--cds-gap-md) 0}
+.pv .finder input{font:inherit;padding:var(--cds-pad-xs) var(--cds-pad-sm);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);min-width:min(320px,100%)}
+.pv .bc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md);align-items:start}
+.pv .bc .smap{position:relative;min-height:180px}
+.pv .bc .smap svg{width:100%;height:auto;display:block}
+.pv table.lt th{background:color-mix(in srgb,#5338bb 14%,transparent);color:var(--color-fg);text-align:left}
+.pv table.lt td,.pv table.lt th{border-bottom:none;padding:5px var(--cds-pad-sm)}
+.pv table.lt tbody tr:nth-child(even){background:color-mix(in srgb,var(--color-border-line) 35%,transparent)}
+.pv table.lt td:first-child,.pv table.lt th:first-child{color:var(--color-fg-muted);width:2ch;text-align:right}
+.pv table.lt td:last-child,.pv table.lt th:last-child{text-align:right}
+.pv .ok{color:var(--color-ok)} .pv .bad{color:var(--color-bad)}
+.pv .controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;margin:var(--cds-gap-sm) 0}
+.pv .controls label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:flex;gap:var(--cds-gap-xs);align-items:center}
+.pv .mapbox{position:relative;min-height:280px}
+.pv .mapbox svg{width:100%;height:auto;display:block;background:#fff;border-radius:var(--cds-radius);cursor:grab;touch-action:none}
+.pv .info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;margin-left:4px;vertical-align:middle;border:1px solid currentColor;border-radius:50%;background:none;color:var(--color-fg-muted);font:italic 600 11px/1 Georgia,serif;cursor:pointer}
+.pv .info:hover,.pv .info:focus-visible{color:#5338bb}
+.pv .infopop{margin:0;inset:auto;position:fixed;max-width:280px;padding:var(--cds-pad-md);background:var(--cds-surface-popover);color:var(--color-fg);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);font-size:var(--cds-font-size-caption);line-height:1.45;text-align:left}
+.pv .infopop p{margin:var(--cds-gap-xs) 0 0}
+.pv .zoomctl{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;z-index:1}
+.pv .zoomctl button{width:30px;height:30px;padding:0;font:inherit;font-size:16px;line-height:1;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.pv .bc .smap svg{background:#fff;border-radius:var(--cds-radius)}
+.pv .scbox{position:relative;min-height:320px}
+.pv .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);line-height:1.45;max-width:240px;z-index:2}
+.pv .tip b{font-weight:var(--cds-font-weight-medium)}
+.pv .tip .k{color:var(--cds-text-secondary)}
+.pv .legend{display:flex;align-items:center;gap:var(--cds-gap-xs);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--cds-text-secondary);font-variant-numeric:tabular-nums}
+.pv .legend .sw{display:inline-block;width:28px;height:10px;border-radius:2px}
+.pv .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.pv .axis line,.pv .axis path{stroke:var(--cds-chart-axis)}
+.pv .grid line{stroke:var(--cds-chart-grid)}
+.pv .tblwrap{overflow-x:auto}
+.pv table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.pv th,.pv td{text-align:right;padding:var(--cds-pad-xs) var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.pv th:first-child,.pv td:first-child,.pv th:nth-child(2),.pv td:nth-child(2){text-align:left}
+.pv th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pv details{font-size:var(--cds-font-size-body);line-height:1.5}
+.pv details summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.pv details li{margin-bottom:var(--cds-gap-xs)}
+.pv .hero .finder{margin:var(--cds-gap-lg) 0 0}
+.pv .hero .finder label{color:#fff;opacity:.85;font-size:var(--cds-font-size-caption)}
+.pv .hero .finder input{border-color:transparent;background:#fff;color:#1a1a1a;min-width:min(360px,100%)}
+.pv .group{display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.pv .grouphead{text-align:center}
+.pv .grouphead .eyebrow,.pv .cd-head .eyebrow{font-size:var(--cds-font-size-caption);letter-spacing:.08em;text-transform:uppercase;margin:0 0 var(--cds-gap-xs)}
+.pv .grouphead .eyebrow{color:#5338bb}
+.pv .grouphead h2{font-size:clamp(24px,3.2vw,34px);font-weight:600;color:var(--color-fg)}
+.pv .mapbox g.counties path{cursor:pointer}
+.pv .ac{position:relative;display:inline-block;width:min(360px,100%);text-align:left}
+.pv .ac input,.pv .finder .ac input{width:100%;min-width:0;box-sizing:border-box}
+.pv .ac-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;margin:0;padding:4px;list-style:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);max-height:300px;overflow:auto;color:var(--color-fg)}
+.pv .ac-list[hidden]{display:none}
+.pv .ac-list li{padding:7px 10px;border-radius:4px;cursor:pointer;font-size:var(--cds-font-size-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv .ac-list li b{font-weight:500}
+.pv .ac-list li span{color:var(--color-fg-muted)}
+.pv .ac-list li[aria-selected=true],.pv .ac-list li:hover{background:color-mix(in srgb,#5338bb 14%,transparent)}
+.pv .ac-list li.none{cursor:default;color:var(--color-fg-muted)}
+.pv .cdash{width:min(1120px,96vw);max-width:none;max-height:94vh;padding:0;border:none;border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);box-shadow:0 24px 70px rgba(20,12,50,.35);overflow:auto}
+.pv .cdash::backdrop{background:rgba(20,12,50,.5)}
+.pv .cd-head{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:var(--cds-gap-md);background:#5338bb;color:#fff;padding:var(--cds-pad-lg) var(--cds-pad-xl)}
+.pv .cd-head .eyebrow{opacity:.8}
+.pv .cd-head h2{color:#fff;text-align:left;margin:0;font-weight:600}
+.pv .cd-close{flex:none;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.pv .cd-close:hover{background:rgba(255,255,255,.15)}
+.pv .cd-body{padding:var(--cds-pad-xl);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.pv .cd-bar{display:flex;flex-direction:column;align-items:center;gap:var(--cds-gap-sm)}
+.pv .cd-bar .finder{margin:0}
+.pv .cd-addbtn{font:inherit;padding:var(--cds-pad-xs) var(--cds-pad-md);border:1px solid #5338bb;border-radius:var(--cds-radius);background:#5338bb;color:#fff;cursor:pointer}
+.pv .cd-addbtn:disabled,.pv .finder input:disabled{opacity:.5;cursor:not-allowed}
+.pv .chips{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);justify-content:center}
+.pv .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border:1px solid var(--color-border-line);border-radius:999px;background:var(--color-panel);font-size:var(--cds-font-size-body)}
+.pv .chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.pv .chip button{border:none;background:none;color:var(--color-fg-muted);font-size:18px;line-height:1;padding:0 6px;cursor:pointer;border-radius:50%}
+.pv .chip button:hover{color:var(--color-fg);background:var(--color-border-line)}
+.pv .lk .val.multi{font-size:var(--cds-font-size-body);display:flex;flex-direction:column;gap:6px;text-align:left}
+.pv .mv{display:flex;align-items:center;gap:8px;min-width:0}
+.pv .mv i{width:10px;height:10px;border-radius:50%;flex:none}
+.pv .mv span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pv .mv b{font-weight:500;color:var(--color-fg);font-size:clamp(16px,2vw,22px);font-variant-numeric:tabular-nums}
+.pv .cd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--cds-gap-md);align-items:start}
+.pv .cbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--cds-gap-lg) var(--cds-gap-md)}
+.pv .cb h4{margin:0 0 6px;font-size:var(--cds-font-size-caption);font-weight:600;color:var(--color-fg-muted)}
+.pv .cb-row{display:grid;grid-template-columns:minmax(0,13ch) 1fr 7ch;gap:8px;align-items:center;font-size:var(--cds-font-size-caption);margin:5px 0}
+.pv .cb-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv .cb-t{position:relative;height:12px;background:color-mix(in srgb,var(--color-border-line) 55%,transparent);border-radius:2px}
+.pv .cb-t i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.pv .cb-m{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--color-fg)}
+.pv .cb-v{text-align:right;font-variant-numeric:tabular-nums}
+.pv .cb-f{font-size:11px;color:var(--color-fg-muted);margin-top:6px}
+.pv #highest tbody tr{cursor:pointer}
+.pv #highest tbody tr:hover td{background:color-mix(in srgb,#5338bb 8%,transparent)}
+.pv #highest tbody tr.sel td{background:color-mix(in srgb,#5338bb 16%,transparent)}
+.pv .rentbox{position:relative;min-height:260px}
+.pv .rentkey{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.pv .rentkey i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+</style>
+
+<div class="pv">
+  <header id="intro" class="hero">
+    <p class="eyebrow">Poverty index · a 2018 Looker thesis, rebuilt</p>
+    <h1>Where poverty lives in America</h1>
+    <p class="lede" data-read lang="en">In 2025, <b data-draw="s-high" data-source="summary" data-field="high_poverty_counties" data-row="0" class="dash-skeleton">—</b> US counties had a poverty rate of 20% or more. Since 2016, poverty fell in <b data-draw="s-fell" data-source="summary" data-field="counties_fell" data-row="0" class="dash-skeleton">—</b> of the <b data-draw="s-cmp" data-source="summary" data-field="counties_compared" data-row="0" class="dash-skeleton">—</b> counties that can be compared.</p>
+    <p class="muted">Rebuilt from a Spring 2018 thesis project, with current Census Bureau data.</p>
+    <div class="finder">
+      <label for="pv-find">Look up a county</label>
+      <div class="ac">
+        <input id="pv-find" placeholder="Start typing a county name" aria-label="Look up a county and open its dashboard" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="find-list">
+        <ul class="ac-list" id="find-list" role="listbox" aria-label="Matching counties" data-draw="find-list" data-source="counties" hidden></ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="group" id="us">
+  <div class="grouphead">
+    <p class="eyebrow">Nationwide</p>
+    <h2>The whole country</h2>
+    <p class="muted sub">Every US county at once. Click a county on the map or in the table, or look one up above, to open its own dashboard.</p>
+  </div>
+
+  <div class="tiles" id="tiles">
+    <div class="card" id="tile-median" data-embeddable>
+      <div class="muted">Typical county poverty rate, 2025 <button type="button" class="info" popovertarget="pv-i-med" aria-label="What the typical county poverty rate means">i</button></div>
+      <div id="pv-i-med" class="infopop" popover>
+        <b>Typical county poverty rate</b>
+        <p>The median county's poverty rate. Half of US counties are above it and half below.</p>
+        <p>Every county counts equally, so this isn't the national poverty rate, which counts people.</p>
+        <p>From the Census Bureau's Small Area Income and Poverty Estimates (SAIPE) for 2025, compared with 2016.</p>
+      </div>
+      <div class="big" data-draw="t-med" data-source="summary" data-field="median_poverty_2025" data-row="0">—</div>
+      <div class="muted"><span data-draw="t-medchg" data-source="summary" data-field="median_change" data-row="0">—</span> points since 2016 (<span data-draw="t-med16" data-source="summary" data-field="median_poverty_2016" data-row="0">—</span>)</div>
+    </div>
+    <div class="card" id="tile-high" data-embeddable>
+      <div class="muted">Counties with 20%+ in poverty, 2025 <button type="button" class="info" popovertarget="pv-i-high" aria-label="What counties with 20% or more in poverty means">i</button></div>
+      <div id="pv-i-high" class="infopop" popover>
+        <b>Counties with 20%+ in poverty</b>
+        <p>How many counties have at least one in five residents living below the federal poverty line, out of all counties with an estimate.</p>
+        <p>20% is a common cutoff for calling an area high-poverty. From SAIPE 2025.</p>
+      </div>
+      <div class="big" data-draw="t-high" data-source="summary" data-field="high_poverty_counties" data-row="0">—</div>
+      <div class="muted">of <span data-draw="t-count" data-source="summary" data-field="county_count" data-row="0">—</span> counties</div>
+    </div>
+    <div class="card" id="tile-fell" data-embeddable>
+      <div class="muted">Counties where poverty fell, 2016 to 2025 <button type="button" class="info" popovertarget="pv-i-fell" aria-label="What counties where poverty fell means">i</button></div>
+      <div id="pv-i-fell" class="infopop" popover>
+        <b>Counties where poverty fell</b>
+        <p>The share of counties whose 2025 poverty rate is lower than their 2016 rate.</p>
+        <p>Only counties with figures for both years count, so Connecticut's new planning regions and a few changed Alaska areas are left out. Very small changes can fall within the estimates' margin of error.</p>
+      </div>
+      <div class="big" data-draw="t-fellpct" data-source="summary" data-field="share_fell" data-row="0">—</div>
+      <div class="muted"><span data-draw="t-fell" data-source="summary" data-field="counties_fell" data-row="0">—</span> counties</div>
+    </div>
+  </div>
+
+  <section class="card" id="by-country" data-embeddable>
+    <h2>By Country</h2>
+    <p class="muted sub">State poverty rates in 2025. Poorest is by poverty rate, richest by median household income.</p>
+    <div class="bc">
+      <div id="state-map">
+        <h3>Poverty by State</h3>
+        <div class="smap" data-draw="statemap" data-source="states stateshapes"></div>
+        <div class="legend" data-draw="statelegend" style="justify-content:center;margin-top:var(--cds-gap-sm)"></div>
+      </div>
+      <div id="poorest">
+        <h3>Top 10 Poorest States</h3>
+        <table class="lt" data-source="states" data-row-key="state_fips">
+          <thead><tr><th>#</th><th data-field="state_name">State</th><th data-field="poverty_rate_2025">Poverty rate</th></tr></thead>
+          <tbody data-draw="poorest"></tbody>
+        </table>
+      </div>
+      <div id="richest">
+        <h3>Top 10 Richest States</h3>
+        <table class="lt" data-source="states" data-row-key="state_fips">
+          <thead><tr><th>#</th><th data-field="state_name">State</th><th data-field="median_household_income_2025">Household income</th></tr></thead>
+          <tbody data-draw="richest"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="map" data-embeddable>
+    <h2>Every County</h2>
+    <p class="muted sub">Hover or tap a county for its numbers. Pick what to color by, and a state to zoom to. Click a county to open its dashboard. Zoom with the buttons, a pinch, or Ctrl or ⌘ and scroll, and drag to move around.</p>
+    <div class="controls">
+      <label>Color by
+        <select class="dash-select" id="metric" aria-label="Color the map by">
+          <option value="poverty_rate_2025">Poverty rate, 2025</option>
+          <option value="change">Change in poverty since 2016</option>
+          <option value="child_poverty_rate_2025">Child poverty rate, 2025</option>
+          <option value="median_household_income_2025">Median household income</option>
+          <option value="median_gross_rent">Median rent</option>
+          <option value="median_home_value">Median home value</option>
+        </select>
+      </label>
+      <label>State
+        <select class="dash-select" data-draw="state" aria-label="State" data-source="counties"></select>
+      </label>
+    </div>
+    <div class="legend" data-draw="legend"></div>
+    <div class="mapbox" data-draw="map" data-source="counties shapes"></div>
+  </section>
+
+  <section class="card" id="compare" data-embeddable>
+    <h2>Poverty against the cost and income of a place</h2>
+    <p class="muted sub">Each dot is a county, sized by population. The state you pick on the county map is highlighted.</p>
+    <div class="controls">
+      <label>Compare with
+        <select class="dash-select" id="xmetric" aria-label="Compare poverty with">
+          <option value="median_household_income_2025">Median household income</option>
+          <option value="median_gross_rent">Median rent</option>
+          <option value="median_home_value">Median home value</option>
+          <option value="median_earnings">Median earnings per worker</option>
+        </select>
+      </label>
+    </div>
+    <div class="scbox" data-draw="scatter" data-source="counties"></div>
+  </section>
+
+  <section class="card" id="highest" data-embeddable>
+    <h2>Counties with the highest poverty rates</h2>
+    <p class="muted sub">The 15 highest in 2025, for the state picked on the county map or the whole country. Click a column heading to sort, or click a county to open its dashboard.</p>
+    <div class="tblwrap">
+      <table data-source="counties" data-row-key="fips">
+        <thead><tr>
+          <th data-field="county" class="sortable" data-sort="county" tabindex="0" aria-sort="none">County</th>
+          <th data-field="state" class="sortable" data-sort="state" tabindex="0" aria-sort="none">State</th>
+          <th data-field="poverty_rate_2025" class="sortable" data-sort="poverty_rate_2025" tabindex="0" aria-sort="descending">Poverty 2025</th>
+          <th data-field="poverty_rate_2016" class="sortable" data-sort="poverty_rate_2016" tabindex="0" aria-sort="none">Poverty 2016</th>
+          <th data-source="changes" data-field="poverty_change" class="sortable" data-sort="change" tabindex="0" aria-sort="none">Change since 2016</th>
+          <th data-field="median_household_income_2025" class="sortable" data-sort="median_household_income_2025" tabindex="0" aria-sort="none">Household income 2025</th>
+        </tr></thead>
+        <tbody data-draw="top"></tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+
+  <details id="about">
+    <summary>About the data and how this differs from the 2018 version</summary>
+    <ul>
+      <li><b>Poverty rate</b> is the share of all people in a county living below the federal poverty line. It and median household income come from the Census Bureau's Small Area Income and Poverty Estimates (SAIPE), for 2025 and for 2016, around when the original thesis was built.</li>
+      <li><b>Rent, home value, earnings and population</b> come from the American Community Survey 5-year estimates for 2020 to 2024, the newest release. The 2021 to 2025 version comes out later. Rent is median gross rent per month, and earnings are median earnings per worker.</li>
+      <li><b>"Typical county"</b> means the median county: half of counties are above it and half below. It is not the national poverty rate, which weights people rather than places.</li>
+      <li><b>Counties are matched by their FIPS code</b>, a unique number for each county. The 2018 version matched by county name alone, which mixed together same-named counties in different states, such as the 30 Washington Counties.</li>
+      <li><b>Not every county can be compared with 2016.</b> Connecticut replaced its counties with planning regions in 2022, and a few Alaska areas changed, so they have no 2016 figure. Kalawao County, Hawaii, has too few people for poverty estimates.</li>
+      <li><b>Rent over time</b> is median gross rent per month from each American Community Survey 5-year release, labeled by the last year it covers, so 2016 means 2012 to 2016. Releases ending in 2017 and 2018 aren't included yet, and the figures are not adjusted for inflation. Connecticut's planning regions only start in 2022.</li>
+      <li><b>State figures</b> also come from SAIPE 2025 and cover the 50 states and DC. "Richest" ranks states by median household income. The 2018 version also listed Puerto Rico, which SAIPE does not cover.</li>
+      <li><b>The county dashboard works by county.</b> The 2018 version looked up cities by zip code; counties are the smallest area these sources cover reliably. You can compare up to four counties at once.</li>
+      <li>The 2018 version also used IRS 2015 tax data by zip code. It is left out here because zip codes don't line up neatly with counties.</li>
+    </ul>
+  </details>
+
+  <dialog id="county-dash" class="cdash" aria-labelledby="cd-title">
+    <div class="cd-head">
+      <div><p class="eyebrow">County dashboard</p><h2 id="cd-title">Rich Burg, Poor Burg</h2></div>
+      <button type="button" class="cd-close" aria-label="Close the county dashboard">×</button>
+    </div>
+    <div class="cd-body">
+      <div class="cd-bar">
+        <div class="chips" data-draw="chips" data-source="counties"></div>
+        <div class="finder">
+          <label class="muted" for="pv-add">Compare with <button type="button" class="info" popovertarget="pv-i-name" aria-label="About comparing counties">i</button></label>
+          <div class="ac">
+            <input id="pv-add" placeholder="Add a county to compare" aria-label="Add a county to compare" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="add-list">
+            <ul class="ac-list" id="add-list" role="listbox" aria-label="Matching counties" data-draw="add-list" data-source="counties" hidden></ul>
+          </div>
+          <button type="button" class="cd-addbtn">Add</button>
+        </div>
+        <div id="pv-i-name" class="infopop" popover>
+          <b>Comparing counties</b>
+          <p>Add up to four counties. Each one gets its own color across every tile and chart, and the × on its name removes it.</p>
+          <p>Counties are matched by their official FIPS code, so same-named counties in different states never mix.</p>
+        </div>
+      </div>
+    <div class="lk">
+        <div class="tile"><div class="val" data-draw="lk-pov" data-source="counties" data-field="poverty_rate_2025">—</div><div class="lab">Population in Poverty <button type="button" class="info" popovertarget="pv-i-pov" aria-label="What population in poverty means">i</button></div>
+          <div id="pv-i-pov" class="infopop" popover>
+            <b>Population in poverty</b>
+            <p>The share of everyone in each county living below the federal poverty line, an income cutoff that depends on family size.</p>
+            <p>From the Census Bureau's Small Area Income and Poverty Estimates for 2025.</p>
+          </div></div>
+        <div class="tile"><div class="val" data-draw="lk-earn" data-source="counties" data-field="median_earnings">—</div><div class="lab">Median Earnings Last Year <button type="button" class="info" popovertarget="pv-i-earn" aria-label="What median earnings means">i</button></div>
+          <div id="pv-i-earn" class="infopop" popover>
+            <b>Median earnings</b>
+            <p>The middle yearly pay of people who earned money from work, including part-time and seasonal workers. Half earn more and half earn less.</p>
+            <p>Earnings are wages plus self-employment income, before taxes. From the American Community Survey, averaging 2020 to 2024, not adjusted for inflation.</p>
+          </div></div>
+        <div class="tile"><div class="val" data-draw="lk-rent" data-source="counties" data-field="median_gross_rent">—</div><div class="lab">Median Rent <button type="button" class="info" popovertarget="pv-rent-info" aria-label="What median rent means">i</button></div>
+          <div id="pv-rent-info" class="infopop" popover>
+            <b>What median rent means</b>
+            <p>The middle monthly rent paid by renters in this county. Half pay more and half pay less.</p>
+            <p>It's gross rent, so it includes utilities such as electricity, gas and water when the renter pays them, not just the rent on the lease.</p>
+            <p>It comes from the Census Bureau's American Community Survey and averages 2020 to 2024. It isn't adjusted for inflation.</p>
+          </div></div>
+        <div class="tile"><div class="val" data-draw="lk-home" data-source="counties" data-field="median_home_value">—</div><div class="lab">Median Home Value <button type="button" class="info" popovertarget="pv-i-home" aria-label="What median home value means">i</button></div>
+          <div id="pv-i-home" class="infopop" popover>
+            <b>Median home value</b>
+            <p>The middle value of homes lived in by their owners, as the owners estimate it. Half are worth more and half less.</p>
+            <p>From the American Community Survey, averaging 2020 to 2024, not adjusted for inflation.</p>
+          </div></div>
+      </div>
+      <div class="cd-grid">
+        <section class="card" id="cd-poverty">
+          <h3>Poverty, 2016 and 2025</h3>
+          <p class="muted sub">Each county's poverty rate then and now, next to the typical US county.</p>
+          <div data-draw="dumbbell" data-source="counties summary"></div>
+        </section>
+        <section class="card" id="cd-rent">
+          <h3>Rent over time</h3>
+          <p class="muted sub">Median monthly rent from each 5-year survey, compared with the whole country.</p>
+          <div class="rentkey" data-draw="rentkey" data-source="counties"></div>
+          <div class="rentbox" data-draw="rentchart" data-source="rent"></div>
+          <p class="muted sub" data-draw="rent-sum" data-source="rent"></p>
+        </section>
+      </div>
+      <section class="card" id="cd-compare">
+        <h3>How they compare</h3>
+        <p class="muted sub">Each bar is a county. The dashed line marks the typical US county.</p>
+        <div class="cbs" data-draw="cmpbars" data-source="counties"></div>
+      </section>
+    </div>
+  </dialog>
+</div>
+
+<script>
+window.pvNum = (v) => (v === '' || v == null ? null : +v);
+window.pvState = { metric: 'poverty_rate_2025', x: 'median_household_income_2025', state: '', picked: [], sortKey: 'poverty_rate_2025', sortDir: 'descending' };
+window.pvFmt = {
+  pct: (v) => v == null ? 'n/a' : d3.format('.1f')(v) + '%',
+  pts: (v) => v == null ? 'n/a' : (v > 0 ? '+' : v < 0 ? '−' : '') + d3.format('.1f')(Math.abs(v)),
+  usd: (v) => v == null ? 'n/a' : '$' + d3.format(',.0f')(v),
+  usdS: (v) => v == null ? 'n/a' : '$' + d3.format('.3~s')(v).replace('G', 'B'),
+  int: (v) => v == null ? 'n/a' : d3.format(',')(v)
+};
+window.pvMetrics = {
+  poverty_rate_2025: { label: 'Poverty rate, 2025', fmt: pvFmt.pct, get: (r) => pvNum(r.poverty_rate_2025) },
+  change: { label: 'Change since 2016 (points)', fmt: pvFmt.pts, diverging: true, get: (r) => { const a = pvNum(r.poverty_rate_2025), b = pvNum(r.poverty_rate_2016); return a == null || b == null ? null : Math.round((a - b) * 10) / 10; } },
+  child_poverty_rate_2025: { label: 'Child poverty rate, 2025', fmt: pvFmt.pct, get: (r) => pvNum(r.child_poverty_rate_2025) },
+  median_household_income_2025: { label: 'Median household income', fmt: pvFmt.usd, short: pvFmt.usdS, reverse: true, get: (r) => pvNum(r.median_household_income_2025) },
+  median_gross_rent: { label: 'Median rent', fmt: pvFmt.usd, short: pvFmt.usdS, money: true, get: (r) => pvNum(r.median_gross_rent) },
+  median_home_value: { label: 'Median home value', fmt: pvFmt.usd, short: pvFmt.usdS, money: true, get: (r) => pvNum(r.median_home_value) },
+  median_earnings: { label: 'Median earnings per worker', fmt: pvFmt.usd, short: pvFmt.usdS, get: (r) => pvNum(r.median_earnings) }
+};
+window.pvScale = (key, rows) => {
+  const m = pvMetrics[key];
+  const vals = rows.map(m.get).filter((v) => v != null);
+  if (m.diverging) {
+    const t = [-6, -4, -2, -0.5, 0.5, 2, 4, 6];
+    const cols = d3.quantize((x) => d3.interpolateRdYlGn(0.95 - 0.9 * x), 9);
+    return { thresholds: t, colors: cols, scale: d3.scaleThreshold(t, cols) };
+  }
+  const t = d3.range(1, 7).map((i) => d3.quantile(vals.slice().sort(d3.ascending), i / 7));
+  const interp = m.money ? (x) => d3.interpolatePurples(0.15 + 0.8 * x) : m.reverse ? (x) => d3.interpolateRdYlGn(0.12 + 0.76 * x) : (x) => d3.interpolateRdYlGn(0.88 - 0.76 * x);
+  const cols = d3.quantize(interp, 7);
+  return { thresholds: t, colors: cols, scale: d3.scaleThreshold(t, cols) };
+};
+window.pvRedraw = () => ['map', 'legend', 'scatter', 'top'].forEach((n) => dash.draw(n));
+
+dash.calc('summary', {
+  title: 'National county summary',
+  description: 'Median county poverty rate in 2025 and 2016, counties at 20% or more, and counties where poverty fell since 2016.',
+  inputs: ['counties'],
+  fn: (counties) => {
+    const n = (v) => (v === '' || v == null ? null : +v);
+    const p24 = counties.map((r) => n(r.poverty_rate_2025)).filter((v) => v != null);
+    const p16 = counties.map((r) => n(r.poverty_rate_2016)).filter((v) => v != null);
+    const both = counties.filter((r) => n(r.poverty_rate_2025) != null && n(r.poverty_rate_2016) != null);
+    const fell = both.filter((r) => n(r.poverty_rate_2025) < n(r.poverty_rate_2016)).length;
+    const m24 = d3.median(p24), m16 = d3.median(p16);
+    return [{
+      county_count: p24.length,
+      median_poverty_2025: m24,
+      median_poverty_2016: m16,
+      median_change: Math.round((m24 - m16) * 10) / 10,
+      high_poverty_counties: p24.filter((v) => v >= 20).length,
+      counties_compared: both.length,
+      counties_fell: fell,
+      share_fell: Math.round(1000 * fell / both.length) / 10
+    }];
+  }
+});
+
+dash.calc('changes', {
+  title: 'Change in poverty rate since 2016',
+  description: 'For each county, the 2025 poverty rate minus the 2016 rate, in percentage points.',
+  inputs: ['counties'],
+  fn: (counties) => counties
+    .filter((r) => r.poverty_rate_2025 !== '' && r.poverty_rate_2025 != null && r.poverty_rate_2016 !== '' && r.poverty_rate_2016 != null)
+    .map((r) => ({ fips: r.fips, poverty_change: Math.round((+r.poverty_rate_2025 - +r.poverty_rate_2016) * 10) / 10 }))
+});
+
+const pvText = (name, field, fmt) => dash.draw(name, (el) => {
+  const s = dash.data('summary');
+  if (s.status !== 'loading') el.classList.remove('dash-skeleton');
+  el.textContent = s.status === 'ok' && s.data[0] ? fmt(s.data[0][field]) : '—';
+});
+pvText('s-high', 'high_poverty_counties', pvFmt.int);
+pvText('s-fell', 'counties_fell', pvFmt.int);
+pvText('s-cmp', 'counties_compared', pvFmt.int);
+pvText('t-med', 'median_poverty_2025', pvFmt.pct);
+pvText('t-med16', 'median_poverty_2016', pvFmt.pct);
+pvText('t-high', 'high_poverty_counties', pvFmt.int);
+pvText('t-count', 'county_count', pvFmt.int);
+pvText('t-fellpct', 'share_fell', (v) => v == null ? '—' : d3.format('.1f')(v) + '%');
+pvText('t-fell', 'counties_fell', pvFmt.int);
+dash.draw('t-medchg', (el) => {
+  const s = dash.data('summary');
+  const v = s.status === 'ok' && s.data[0] ? s.data[0].median_change : null;
+  el.textContent = v == null ? '—' : pvFmt.pts(v);
+  el.classList.toggle('ok', v != null && v < 0);
+  el.classList.toggle('bad', v != null && v > 0);
+});
+
+document.querySelectorAll('#metric').forEach((s) => s.addEventListener('change', () => { pvState.metric = s.value; pvRedraw(); }));
+document.querySelectorAll('#xmetric').forEach((s) => s.addEventListener('change', () => { pvState.x = s.value; pvRedraw(); }));
+
+dash.draw('state', (sel) => {
+  const c = dash.data('counties');
+  const names = { AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming' };
+  const states = c.status === 'ok' ? Array.from(new Set(c.data.map((r) => r.state))).sort((a, b) => d3.ascending(names[a] || a, names[b] || b)) : [];
+  sel.replaceChildren(new Option('All states', ''), ...states.map((s) => new Option(names[s] || s, s)));
+  sel.value = pvState.state;
+  sel.onchange = () => { pvState.state = sel.value; pvRedraw(); };
+});
+
+dash.draw('legend', (el) => {
+  const c = dash.data('counties');
+  el.replaceChildren();
+  if (c.status !== 'ok') return;
+  const m = pvMetrics[pvState.metric];
+  const sc = pvScale(pvState.metric, c.data);
+  const f = m.short || m.fmt;
+  const lab = document.createElement('span'); lab.textContent = m.label + ':'; el.append(lab);
+  sc.colors.forEach((col, i) => {
+    const w = document.createElement('span'); w.style.display = 'inline-flex'; w.style.alignItems = 'center'; w.style.gap = '4px';
+    const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = col;
+    const t = document.createElement('span');
+    const lo = sc.thresholds[i - 1], hi = sc.thresholds[i];
+    t.textContent = i === 0 ? 'under ' + f(hi) : i === sc.colors.length - 1 ? f(lo) + '+' : f(lo) + '–' + f(hi);
+    w.append(sw, t); el.append(w);
+  });
+});
+
+dash.draw('map', {
+  mount: (el) => {
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Map of US counties colored by the chosen measure');
+    const zg = svg.append('g');
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    const zoom = d3.zoom().scaleExtent([1, 16])
+      .filter((ev) => (ev.type !== 'wheel' || ev.ctrlKey || ev.metaKey) && !ev.button)
+      .on('zoom', (ev) => zg.attr('transform', ev.transform));
+    svg.call(zoom).on('dblclick.zoom', null);
+    const ctl = d3.select(el).append('div').attr('class', 'zoomctl');
+    const btn = (t, label, fn) => ctl.append('button').attr('type', 'button').attr('aria-label', label).attr('title', label).text(t).on('click', fn);
+    btn('+', 'Zoom in', () => svg.transition().duration(300).call(zoom.scaleBy, 1.8));
+    btn('\u2212', 'Zoom out', () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.8));
+    btn('\u21ba', 'Reset zoom', () => svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity));
+    return { svg, zg, tip, zoom, built: false, zoomedState: '' };
+  },
+  update: (el, made) => {
+    const c = dash.data('counties'), g = dash.data('shapes');
+    if (c.status === 'error' || g.status === 'error') { made.zg.selectAll('*').remove(); made.zg.append('text').attr('x', 10).attr('y', 20).style('fill', 'var(--color-fg-muted)').text('The map could not load.'); made.built = false; return; }
+    if (c.status !== 'ok' || g.status !== 'ok' || !g.data || !g.data.counties) return;
+    const geo = g.data, svg = made.svg, tip = made.tip;
+    const byFips = new Map(c.data.map((r) => [r.fips, r]));
+    if (!made.built) {
+      made.zg.selectAll('*').remove();
+      svg.attr('viewBox', `0 0 ${geo.w} ${geo.h}`);
+      made.zoom.extent([[0, 0], [geo.w, geo.h]]).translateExtent([[0, 0], [geo.w, geo.h]]);
+      made.zg.append('g').attr('class', 'counties').selectAll('path')
+        .data(Object.keys(geo.counties).filter((k) => byFips.has(k)))
+        .join('path').attr('d', (k) => geo.counties[k]).style('stroke', '#fff').style('stroke-width', 0.3).style('vector-effect', 'non-scaling-stroke');
+      made.zg.append('path').attr('d', geo.lines).style('fill', 'none').style('stroke', '#fff').style('stroke-width', 1.2).style('vector-effect', 'non-scaling-stroke').style('pointer-events', 'none');
+      made.zg.append('path').attr('class', 'hl').style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.5).style('vector-effect', 'non-scaling-stroke').style('pointer-events', 'none');
+      made.built = true;
+    }
+    const m = pvMetrics[pvState.metric], sc = pvScale(pvState.metric, c.data);
+    const st = pvState.state;
+    svg.select('g.counties').selectAll('path')
+      .style('fill', (k) => { const v = m.get(byFips.get(k)); return v == null ? 'var(--cds-chart-muted)' : sc.scale(v); })
+      .style('opacity', (k) => !st || byFips.get(k).state === st ? 1 : 0.18)
+      .on('pointermove', (ev, k) => {
+        const r = byFips.get(k); const [x, y] = d3.pointer(ev, el);
+        svg.select('path.hl').attr('d', geo.counties[k]);
+        tip.style('display', 'block').replaceChildren();
+        const add = (t, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; tip.node().append(d); };
+        const b = document.createElement('b'); b.textContent = r.county + ', ' + r.state; tip.node().append(b);
+        add('Poverty 2025: ' + pvFmt.pct(pvNum(r.poverty_rate_2025)) + '  (2016: ' + pvFmt.pct(pvNum(r.poverty_rate_2016)) + ')');
+        add('Child poverty: ' + pvFmt.pct(pvNum(r.child_poverty_rate_2025)));
+        add('Household income: ' + pvFmt.usd(pvNum(r.median_household_income_2025)));
+        add('Rent: ' + pvFmt.usd(pvNum(r.median_gross_rent)) + '/mo · Home value: ' + pvFmt.usdS(pvNum(r.median_home_value)));
+        add('Population: ' + pvFmt.int(pvNum(r.population)), 'k');
+        const w = el.clientWidth, tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(Math.max(0, x + 14), w - tw) + 'px').style('top', (y + 14) + 'px');
+      })
+      .on('pointerleave', () => { tip.style('display', 'none'); svg.select('path.hl').attr('d', null); })
+      .on('click', (ev, k) => { tip.style('display', 'none'); pvOpen([k]); });
+    if (made.zoomedState !== st) {
+      made.zoomedState = st;
+      let t = d3.zoomIdentity;
+      if (st) {
+        const b = [[Infinity, Infinity], [-Infinity, -Infinity]];
+        svg.select('g.counties').selectAll('path').filter((k) => byFips.get(k).state === st).each(function () {
+          const r = this.getBBox();
+          b[0][0] = Math.min(b[0][0], r.x); b[0][1] = Math.min(b[0][1], r.y);
+          b[1][0] = Math.max(b[1][0], r.x + r.width); b[1][1] = Math.max(b[1][1], r.y + r.height);
+        });
+        if (isFinite(b[0][0])) {
+          const k = Math.max(1, Math.min(16, 0.85 / Math.max((b[1][0] - b[0][0]) / geo.w, (b[1][1] - b[0][1]) / geo.h)));
+          t = d3.zoomIdentity.translate(geo.w / 2, geo.h / 2).scale(k).translate(-(b[0][0] + b[1][0]) / 2, -(b[0][1] + b[1][1]) / 2);
+        }
+      }
+      svg.transition().duration(600).call(made.zoom.transform, t);
+    }
+  }
+});
+
+dash.draw('scatter', {
+  mount: (el) => {
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Scatter plot of county poverty rate against the chosen measure');
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    return { svg, tip };
+  },
+  update: (el, made) => {
+    const c = dash.data('counties');
+    const svg = made.svg, tip = made.tip;
+    svg.selectAll('*').remove();
+    if (c.status === 'error') { svg.attr('width', 300).attr('height', 30).append('text').attr('y', 20).style('fill', 'var(--color-fg-muted)').text('The chart could not load.'); return; }
+    if (c.status !== 'ok') return;
+    const W = el.clientWidth || 600, H = Math.max(300, Math.min(460, W * 0.6));
+    const xm = pvMetrics[pvState.x], ym = pvMetrics.poverty_rate_2025, st = pvState.state;
+    const rows = c.data.filter((r) => xm.get(r) != null && ym.get(r) != null);
+    const m = { t: 10, r: 16, b: 48, l: 44 };
+    svg.attr('width', W).attr('height', H);
+    const x = d3.scaleLog().domain(d3.extent(rows, xm.get)).range([m.l, W - m.r]).nice();
+    const y = d3.scaleLinear().domain([0, d3.max(rows, ym.get)]).range([H - m.b, m.t]).nice();
+    const r = d3.scaleSqrt().domain([0, d3.max(rows, (d) => pvNum(d.population))]).range([1.2, W < 500 ? 14 : 22]);
+    const nt = W < 500 ? 4 : 7;
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues((() => { const all = x.ticks().filter((v) => { const d = v / Math.pow(10, Math.floor(Math.log10(v))); return W < 500 ? Math.abs(d - 1) < 1e-9 || Math.abs(d - 3) < 1e-9 : [1, 2, 5].some((k) => Math.abs(d - k) < 1e-9); }); return all.length >= 2 ? all : x.ticks(nt); })()).tickFormat((v) => (xm.short || xm.fmt)(v)));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat((v) => v + '%'));
+    const sorted = rows.slice().sort((a, b) => (st ? (a.state === st) - (b.state === st) : 0) || pvNum(b.population) - pvNum(a.population));
+    svg.append('g').selectAll('circle').data(sorted).join('circle')
+      .attr('cx', (d) => x(xm.get(d))).attr('cy', (d) => y(ym.get(d))).attr('r', (d) => r(pvNum(d.population)))
+      .style('fill', (d) => !st || d.state === st ? dash.colors[0] : 'var(--cds-chart-muted)')
+      .style('fill-opacity', (d) => !st || d.state === st ? 0.55 : 0.25)
+      .style('stroke', (d) => !st || d.state === st ? dash.colors[0] : 'none').style('stroke-width', 0.5)
+      .on('pointermove', (ev, d) => {
+        const [px, py] = d3.pointer(ev, el);
+        tip.style('display', 'block').replaceChildren();
+        const b = document.createElement('b'); b.textContent = d.county + ', ' + d.state;
+        const l1 = document.createElement('div'); l1.textContent = 'Poverty 2025: ' + pvFmt.pct(ym.get(d));
+        const l2 = document.createElement('div'); l2.textContent = xm.label + ': ' + xm.fmt(xm.get(d));
+        const l3 = document.createElement('div'); l3.className = 'k'; l3.textContent = 'Population: ' + pvFmt.int(pvNum(d.population));
+        tip.node().append(b, l1, l2, l3);
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(Math.max(0, px + 14), W - tw) + 'px').style('top', (py + 14) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(xm.label + ' (log scale) →');
+    svg.append('text').attr('x', m.l + 6).attr('y', m.t + 12).style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('↑ Poverty rate, 2025');
+  }
+});
+
+dash.draw('top', (tb) => {
+  const c = dash.data('counties'), ch = dash.data('changes');
+  tb.replaceChildren();
+  if (c.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 6; td.textContent = 'The table could not load.'; return; }
+  if (c.status !== 'ok') return;
+  const chg = new Map((ch.status === 'ok' && Array.isArray(ch.data) ? ch.data : []).map((d) => [d.fips, d.poverty_change]));
+  const st = pvState.state;
+  const rows = c.data.filter((r) => pvNum(r.poverty_rate_2025) != null && (!st || r.state === st))
+    .sort((a, b) => pvNum(b.poverty_rate_2025) - pvNum(a.poverty_rate_2025)).slice(0, 15);
+  const key = pvState.sortKey, dir = pvState.sortDir === 'ascending' ? 1 : -1;
+  const val = (r) => key === 'change' ? (chg.has(r.fips) ? chg.get(r.fips) : null) : (key === 'county' || key === 'state') ? r[key] : pvNum(r[key]);
+  rows.sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir;
+  });
+  rows.forEach((r) => {
+    const tr = tb.insertRow(); tr.dataset.key = r.fips;
+    tr.tabIndex = 0; tr.classList.toggle('sel', pvState.picked.includes(r.fips));
+    tr.title = 'Open the dashboard for ' + r.county;
+    tr.addEventListener('click', () => pvOpen([r.fips]));
+    tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') pvOpen([r.fips]); });
+    const v = chg.has(r.fips) ? chg.get(r.fips) : null;
+    [r.county, r.state, pvFmt.pct(pvNum(r.poverty_rate_2025)), pvFmt.pct(pvNum(r.poverty_rate_2016)), v == null ? 'n/a' : pvFmt.pts(v) + ' pts', pvFmt.usd(pvNum(r.median_household_income_2025))]
+      .forEach((t, i) => {
+        const td = tr.insertCell(); td.textContent = t;
+        if (i === 4 && v != null) td.className = v < 0 ? 'ok' : v > 0 ? 'bad' : '';
+      });
+  });
+});
+
+document.querySelectorAll('#highest th.sortable').forEach((th) => {
+  const go = () => {
+    const k = th.getAttribute('data-sort');
+    const text = k === 'county' || k === 'state';
+    pvState.sortDir = pvState.sortKey === k ? (pvState.sortDir === 'ascending' ? 'descending' : 'ascending') : (text ? 'ascending' : 'descending');
+    pvState.sortKey = k;
+    document.querySelectorAll('#highest th.sortable').forEach((h) => h.setAttribute('aria-sort', h.getAttribute('data-sort') === k ? pvState.sortDir : 'none'));
+    dash.draw('top');
+  };
+  th.addEventListener('click', go);
+  th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+});
+
+
+window.pvStateScale = (rows) => {
+  const vals = rows.map((r) => +r.poverty_rate_2025);
+  const lo = Math.floor(d3.min(vals)), hi = Math.ceil(d3.max(vals));
+  const t = d3.range(1, 7).map((i) => Math.round((lo + (hi - lo) * i / 7) * 10) / 10);
+  const cols = d3.quantize((x) => d3.interpolateRdYlGn(0.88 - 0.76 * x), 7);
+  return { thresholds: t, colors: cols, scale: d3.scaleThreshold(t, cols) };
+};
+dash.draw('statemap', {
+  mount: (el) => {
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Map of US states colored by 2025 poverty rate');
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    return { svg, tip };
+  },
+  update: (el, made) => {
+    const s = dash.data('states'), g = dash.data('stateshapes');
+    const svg = made.svg, tip = made.tip;
+    if (s.status === 'error' || g.status === 'error') { svg.selectAll('*').remove(); svg.attr('viewBox', '0 0 300 30').append('text').attr('y', 20).style('fill', 'var(--color-fg-muted)').text('The map could not load.'); return; }
+    if (s.status !== 'ok' || g.status !== 'ok' || !g.data || !g.data.states) return;
+    const by = new Map(s.data.map((r) => [r.state_fips, r]));
+    const sc = pvStateScale(s.data);
+    svg.selectAll('*').remove();
+    svg.attr('viewBox', `0 0 ${g.data.w} ${g.data.h}`);
+    svg.append('g').selectAll('path').data(Object.keys(g.data.states).filter((k) => by.has(k))).join('path')
+      .attr('d', (k) => g.data.states[k]).style('fill', (k) => sc.scale(+by.get(k).poverty_rate_2025))
+      .style('stroke', 'var(--color-bg)').style('stroke-width', 1)
+      .on('pointermove', (ev, k) => {
+        const r = by.get(k); const [x, y] = d3.pointer(ev, el);
+        tip.style('display', 'block').replaceChildren();
+        const b = document.createElement('b'); b.textContent = r.state_name;
+        const l1 = document.createElement('div'); l1.textContent = 'Poverty 2025: ' + pvFmt.pct(+r.poverty_rate_2025) + '  (2016: ' + pvFmt.pct(pvNum(r.poverty_rate_2016)) + ')';
+        const l2 = document.createElement('div'); l2.textContent = 'Household income: ' + pvFmt.usd(pvNum(r.median_household_income_2025));
+        tip.node().append(b, l1, l2);
+        const w = el.clientWidth, tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(Math.max(0, x + 12), w - tw) + 'px').style('top', (y + 12) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  }
+});
+dash.draw('statelegend', (el) => {
+  const s = dash.data('states');
+  el.replaceChildren();
+  if (s.status !== 'ok') return;
+  const sc = pvStateScale(s.data);
+  sc.colors.forEach((col, i) => {
+    const w = document.createElement('span'); w.style.display = 'inline-flex'; w.style.alignItems = 'center'; w.style.gap = '3px';
+    const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = col; sw.style.width = '16px';
+    const t = document.createElement('span');
+    t.textContent = i === 0 ? 'under ' + sc.thresholds[0] + '%' : i === sc.colors.length - 1 ? sc.thresholds[i - 1] + '%+' : '';
+    w.append(sw, t); el.append(w);
+  });
+});
+const pvRank = (name, sortField, fmt) => dash.draw(name, (tb) => {
+  const s = dash.data('states');
+  tb.replaceChildren();
+  if (s.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 3; td.textContent = 'The table could not load.'; return; }
+  if (s.status !== 'ok') return;
+  s.data.slice().sort((a, b) => +b[sortField] - +a[sortField]).slice(0, 10).forEach((r, i) => {
+    const tr = tb.insertRow(); tr.dataset.key = r.state_fips;
+    [String(i + 1), r.state_name, fmt(+r[sortField])].forEach((v) => { tr.insertCell().textContent = v; });
+  });
+});
+pvRank('poorest', 'poverty_rate_2025', pvFmt.pct);
+pvRank('richest', 'median_household_income_2025', pvFmt.usd);
+
+document.querySelectorAll('.pv .infopop').forEach((pop) => {
+  pop.addEventListener('toggle', (e) => {
+    if (e.newState !== 'open') return;
+    const btn = document.querySelector('[popovertarget="' + pop.id + '"]');
+    if (!btn) return;
+    const r = btn.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    const left = Math.min(Math.max(8, r.left + r.width / 2 - pw / 2), window.innerWidth - pw - 8);
+    const top = r.bottom + 8 + ph > window.innerHeight ? r.top - ph - 8 : r.bottom + 8;
+    pop.style.left = left + 'px'; pop.style.top = Math.max(8, top) + 'px';
+  });
+});
+window.pvColors = ['#5338bb', '#e07b39', '#1f9e89', '#c2185b'];
+window.pvRow = (f) => { const c = dash.data('counties'); return c.status === 'ok' ? c.data.find((d) => d.fips === f) || null : null; };
+window.pvShort = (r) => r.county.replace(/ (County|Parish|Borough|Census Area|Municipality|City and Borough|Planning Region)$/, '') + ', ' + r.state;
+window.pvPicked = () => pvState.picked.map((f, i) => ({ f, r: pvRow(f), col: pvColors[i] })).filter((d) => d.r);
+window.pvRefresh = () => {
+  ['chips', 'lk-pov', 'lk-earn', 'lk-rent', 'lk-home', 'dumbbell', 'rentkey', 'rentchart', 'rent-sum', 'cmpbars', 'top'].forEach((n) => dash.draw(n));
+  const full = pvState.picked.length >= 4;
+  document.querySelectorAll('#pv-add').forEach((i) => { i.disabled = full; i.placeholder = full ? 'Up to 4 counties. Remove one to add another.' : 'Add a county to compare'; });
+  document.querySelectorAll('.cd-addbtn').forEach((b) => { b.disabled = full; });
+};
+window.pvOpen = (list) => {
+  pvState.picked = list.slice(0, 4);
+  const d = document.getElementById('county-dash');
+  if (d && !d.open) { d.showModal(); d.scrollTop = 0; }
+  pvRefresh();
+};
+window.pvAdd = (f) => {
+  if (!pvState.picked.includes(f) && pvState.picked.length < 4) pvState.picked = pvState.picked.concat([f]);
+  pvRefresh();
+};
+window.pvRemove = (f) => {
+  pvState.picked = pvState.picked.filter((x) => x !== f);
+  if (!pvState.picked.length) { const d = document.getElementById('county-dash'); if (d && d.open) d.close(); }
+  pvRefresh();
+};
+window.pvNorm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+window.pvIndex = null;
+window.pvMatches = (q) => {
+  const c = dash.data('counties');
+  if (c.status !== 'ok') return [];
+  if (!pvIndex || pvIndex.src !== c.data) pvIndex = { src: c.data, rows: c.data.map((r) => ({ r, n: pvNorm(r.county), s: String(r.state).toLowerCase(), pop: pvNum(r.population) || 0 })) };
+  const t = pvNorm(q);
+  if (!t) return [];
+  const parts = t.split(',').map((x) => x.trim());
+  let nq = parts[0], sq = parts[1] || '';
+  const score = (x) => {
+    if (sq && !x.s.startsWith(sq)) return -1;
+    if (!nq) return 3;
+    if (x.n.startsWith(nq)) return 0;
+    if (x.n.includes(' ' + nq)) return 1;
+    if (x.n.includes(nq)) return 2;
+    return -1;
+  };
+  const run = () => pvIndex.rows.map((x) => [score(x), x]).filter(([k]) => k >= 0);
+  let out = run();
+  if (!sq) { const mm = nq.match(/^(.*\S)\s+([a-z]{2})$/); if (mm) { nq = mm[1]; sq = mm[2]; const alt = run(); if (alt.length) out = alt; } }
+  return out.sort((a, b) => a[0] - b[0] || b[1].pop - a[1].pop).slice(0, 8).map(([, x]) => x.r);
+};
+pvState.ac = {};
+const pvAc = (key, inputId, onPick) => {
+  const st = pvState.ac[key] = { q: '', hi: 0, list: [] };
+  dash.draw(key + '-list', (ul) => {
+    ul.replaceChildren();
+    st.list.forEach((r, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.id = key + '-opt-' + i; li.dataset.key = r.fips;
+      li.setAttribute('aria-selected', i === st.hi ? 'true' : 'false');
+      const b = document.createElement('b'); b.textContent = r.county;
+      const s = document.createElement('span'); s.textContent = ', ' + r.state;
+      li.append(b, s);
+      li.addEventListener('pointerdown', (e) => { e.preventDefault(); if (st.pick) st.pick(r.fips); });
+      ul.append(li);
+    });
+    if (st.open && st.q.trim() && !st.list.length) {
+      const li = document.createElement('li'); li.className = 'none'; li.textContent = 'No county matches \u201c' + st.q.trim() + '\u201d'; ul.append(li);
+    }
+    ul.hidden = !ul.children.length;
+  });
+  document.querySelectorAll('#' + inputId).forEach((inp) => {
+    const show = () => {
+      dash.draw(key + '-list');
+      inp.setAttribute('aria-expanded', st.list.length ? 'true' : 'false');
+      if (st.list.length) inp.setAttribute('aria-activedescendant', key + '-opt-' + st.hi); else inp.removeAttribute('aria-activedescendant');
+    };
+    const update = () => { st.q = inp.value; st.open = true; st.hi = 0; st.list = pvMatches(st.q); show(); };
+    st.pick = (f) => { inp.value = ''; st.q = ''; st.open = false; st.hi = 0; st.list = []; show(); onPick(f); };
+    st.pickFirst = () => { const l = pvMatches(inp.value); if (l.length) st.pick(l[Math.min(st.hi, l.length - 1)].fips); };
+    inp.addEventListener('input', update);
+    inp.addEventListener('focus', () => { if (inp.value.trim()) update(); });
+    inp.addEventListener('blur', () => { st.open = false; st.list = []; show(); });
+    inp.addEventListener('keydown', (e) => {
+      const n = st.list.length;
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (!n) update(); else { st.hi = (st.hi + 1) % n; show(); } }
+      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); st.hi = (st.hi - 1 + n) % n; show(); }
+      else if (e.key === 'Enter') { e.preventDefault(); st.pickFirst(); }
+      else if (e.key === 'Escape' && n) { e.preventDefault(); e.stopPropagation(); st.open = false; st.list = []; show(); }
+    });
+  });
+};
+pvAc('find', 'pv-find', (f) => pvOpen([f]));
+pvAc('add', 'pv-add', (f) => pvAdd(f));
+document.querySelectorAll('.cd-addbtn').forEach((b) => b.addEventListener('click', () => { const st = pvState.ac.add; if (st && st.pickFirst) st.pickFirst(); }));
+document.querySelectorAll('#county-dash').forEach((d) => {
+  d.querySelectorAll('.cd-close').forEach((b) => b.addEventListener('click', () => d.close()));
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  d.addEventListener('close', () => dash.draw('top'));
+});
+
+dash.draw('chips', (el) => {
+  el.replaceChildren();
+  pvPicked().forEach(({ f, r, col }) => {
+    const c = document.createElement('span'); c.className = 'chip'; c.dataset.key = f;
+    const dot = document.createElement('i'); dot.style.background = col;
+    const t = document.createElement('span'); t.textContent = r.county + ', ' + r.state;
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = '×';
+    x.setAttribute('aria-label', 'Remove ' + r.county + ' from the comparison');
+    x.addEventListener('click', () => pvRemove(f));
+    c.append(dot, t, x); el.append(c);
+  });
+});
+
+const pvLook = (name, field, fmt) => dash.draw(name, (el) => {
+  const rows = pvPicked();
+  if (rows.length === 1) el.setAttribute('data-where', 'fips=' + rows[0].f); else el.removeAttribute('data-where');
+  el.classList.toggle('multi', rows.length > 1);
+  el.replaceChildren();
+  if (!rows.length) { el.textContent = '—'; return; }
+  if (rows.length === 1) { el.textContent = fmt(rows[0].r[field]); return; }
+  rows.forEach(({ r, col }) => {
+    const line = document.createElement('div'); line.className = 'mv';
+    const dot = document.createElement('i'); dot.style.background = col;
+    const n = document.createElement('span'); n.textContent = pvShort(r);
+    const v = document.createElement('b'); v.textContent = fmt(r[field]);
+    line.append(dot, n, v); el.append(line);
+  });
+});
+pvLook('lk-pov', 'poverty_rate_2025', (v) => v === '' ? 'n/a' : d3.format('.1f')(+v) + '%');
+pvLook('lk-earn', 'median_earnings', (v) => pvFmt.usd(pvNum(v)));
+pvLook('lk-rent', 'median_gross_rent', (v) => pvFmt.usd(pvNum(v)));
+pvLook('lk-home', 'median_home_value', (v) => pvFmt.usd(pvNum(v)));
+
+dash.draw('dumbbell', (el) => {
+  const s = dash.data('summary');
+  el.replaceChildren();
+  const rows = pvPicked().map(({ r, col }) => ({ name: pvShort(r), a: pvNum(r.poverty_rate_2016), b: pvNum(r.poverty_rate_2025), col }));
+  if (!rows.length) return;
+  if (s.status === 'ok' && s.data[0]) rows.push({ name: 'Typical US county', a: s.data[0].median_poverty_2016, b: s.data[0].median_poverty_2025, col: 'var(--cds-chart-muted)' });
+  const W = el.clientWidth || 520, rh = 36;
+  const m = { t: 26, r: 104, b: 26, l: Math.min(170, Math.max(110, W * 0.3)) };
+  const H = m.t + m.b + rh * rows.length;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Poverty rate in 2016 and 2025 for each selected county and the typical US county');
+  const max = d3.max(rows, (d) => Math.max(d.a || 0, d.b || 0)) || 1;
+  const x = d3.scaleLinear().domain([0, max * 1.08]).range([m.l, W - m.r]).nice();
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 480 ? 3 : 5).tickSize(-(H - m.t - m.b)).tickFormat('')).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 480 ? 3 : 5).tickFormat((v) => v + '%'));
+  const key = svg.append('g').attr('transform', `translate(${m.l},10)`).style('font-size', 'var(--cds-font-size-caption)');
+  key.append('circle').attr('cx', 5).attr('cy', 0).attr('r', 4.5).style('fill', 'var(--color-panel)').style('stroke', 'var(--color-fg-muted)').style('stroke-width', 2);
+  key.append('text').attr('x', 14).attr('dy', '0.35em').style('fill', 'var(--cds-text-secondary)').text('2016');
+  key.append('circle').attr('cx', 60).attr('cy', 0).attr('r', 5).style('fill', 'var(--color-fg-muted)');
+  key.append('text').attr('x', 69).attr('dy', '0.35em').style('fill', 'var(--cds-text-secondary)').text('2025');
+  rows.forEach((d, i) => {
+    const y = m.t + rh * i + rh / 2, g = svg.append('g');
+    g.append('text').attr('x', m.l - 10).attr('y', y).attr('dy', '0.35em').attr('text-anchor', 'end')
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(d.name.length > 24 ? d.name.slice(0, 23) + '…' : d.name);
+    if (d.a != null && d.b != null) g.append('line').attr('x1', x(d.a)).attr('x2', x(d.b)).attr('y1', y).attr('y2', y).style('stroke', d.col).style('stroke-width', 3).style('opacity', 0.45);
+    if (d.a != null) g.append('circle').attr('cx', x(d.a)).attr('cy', y).attr('r', 5).style('fill', 'var(--color-panel)').style('stroke', d.col).style('stroke-width', 2);
+    if (d.b != null) g.append('circle').attr('cx', x(d.b)).attr('cy', y).attr('r', 6).style('fill', d.col);
+    const hi = Math.max(d.a == null ? 0 : d.a, d.b == null ? 0 : d.b);
+    const lab = d.b == null ? 'n/a' : pvFmt.pct(d.b) + (d.a == null ? '' : '  (' + pvFmt.pts(Math.round((d.b - d.a) * 10) / 10) + ')');
+    g.append('text').attr('x', x(hi) + 10).attr('y', y).attr('dy', '0.35em').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(lab);
+  });
+});
+
+window.pvRentSeries = (rows, f) => rows.filter((r) => r.fips === f)
+  .map((r) => ({ y: +r.survey_end_year, v: +r.median_gross_rent })).sort((a, b) => a.y - b.y);
+dash.draw('rentkey', (el) => {
+  el.replaceChildren();
+  pvPicked().map(({ r, col }) => [pvShort(r), col]).concat([['United States', 'var(--cds-chart-muted)']]).forEach(([n, col]) => {
+    const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = col;
+    s.append(i, document.createTextNode(n)); el.append(s);
+  });
+});
+dash.draw('rentchart', {
+  mount: (el) => {
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Line chart of median monthly rent over time for the selected counties and the United States');
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    return { svg, tip };
+  },
+  update: (el, made) => {
+    const d = dash.data('rent');
+    const svg = made.svg, tip = made.tip;
+    svg.selectAll('*').remove();
+    if (d.status === 'error') { svg.attr('width', 300).attr('height', 30).append('text').attr('y', 20).style('fill', 'var(--color-fg-muted)').text('The chart could not load.'); return; }
+    if (d.status !== 'ok') return;
+    const series = [{ pts: pvRentSeries(d.data, '00000'), col: 'var(--cds-chart-muted)', name: 'United States', w: 2 }]
+      .concat(pvPicked().map(({ f, r, col }) => ({ pts: pvRentSeries(d.data, f), col, name: pvShort(r), w: 3 })));
+    const W = el.clientWidth || 600, H = Math.max(240, Math.min(320, W * 0.5));
+    const m = { t: 16, r: 70, b: 30, l: 56 };
+    svg.attr('width', W).attr('height', H);
+    const all = series.flatMap((s) => s.pts);
+    const x = d3.scaleLinear().domain([2016, 2024]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, (d3.max(all, (p) => p.v) || 1) * 1.08]).range([H - m.b, m.t]).nice();
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(W < 420 ? [2016, 2020, 2024] : [2016, 2018, 2020, 2022, 2024]).tickFormat(d3.format('d')));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => '$' + d3.format(',')(v)));
+    const line = d3.line().x((p) => x(p.y)).y((p) => y(p.v));
+    const ends = [];
+    series.forEach((s) => {
+      if (!s.pts.length) return;
+      svg.append('path').datum(s.pts).attr('d', line).style('fill', 'none').style('stroke', s.col).style('stroke-width', s.w);
+      svg.append('g').selectAll('circle').data(s.pts).join('circle')
+        .attr('cx', (p) => x(p.y)).attr('cy', (p) => y(p.v)).attr('r', 4).style('fill', s.col).style('stroke', 'var(--color-bg)').style('stroke-width', 1.5)
+        .on('pointermove', (ev, p) => {
+          const [px, py] = d3.pointer(ev, el);
+          tip.style('display', 'block').replaceChildren();
+          const b = document.createElement('b'); b.textContent = s.name;
+          const l1 = document.createElement('div'); l1.textContent = pvFmt.usd(p.v) + ' a month';
+          const l2 = document.createElement('div'); l2.className = 'k'; l2.textContent = 'Survey years ' + (p.y - 4) + ' to ' + p.y;
+          tip.node().append(b, l1, l2);
+          const tw = tip.node().offsetWidth;
+          tip.style('left', Math.min(Math.max(0, px + 12), W - tw) + 'px').style('top', (py + 12) + 'px');
+        })
+        .on('pointerleave', () => tip.style('display', 'none'));
+      const last = s.pts[s.pts.length - 1];
+      ends.push({ s, last, ty: y(last.v) });
+    });
+    ends.sort((a, b) => a.ty - b.ty);
+    for (let i = 1; i < ends.length; i++) if (ends[i].ty - ends[i - 1].ty < 14) ends[i].ty = ends[i - 1].ty + 14;
+    ends.forEach((e) => svg.append('text').attr('x', x(e.last.y) + 8).attr('y', e.ty).attr('dy', '0.35em')
+      .style('fill', e.s.name === 'United States' ? 'var(--cds-text-secondary)' : e.s.col).style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 600)
+      .text(pvFmt.usd(e.last.v)));
+  }
+});
+dash.draw('rent-sum', (el) => {
+  const d = dash.data('rent');
+  if (d.status !== 'ok') { el.textContent = ''; return; }
+  const pc = (s) => Math.round(100 * (s[s.length - 1].v / s[0].v - 1));
+  const us = pvRentSeries(d.data, '00000');
+  const parts = pvPicked().map(({ f, r }) => [pvShort(r), pvRentSeries(d.data, f)]).filter(([, s]) => s.length >= 2)
+    .map(([n, s]) => (pc(s) >= 0 ? 'up ' : 'down ') + Math.abs(pc(s)) + '% in ' + n + (s[0].y !== 2016 ? ' (since ' + s[0].y + ')' : ''));
+  el.textContent = parts.length && us.length >= 2 ? 'Since the 2016 survey, rent is ' + parts.join(', ') + ', against ' + pc(us) + '% for the whole country.' : '';
+});
+
+dash.draw('cmpbars', (el) => {
+  const c = dash.data('counties');
+  el.replaceChildren();
+  if (c.status !== 'ok') return;
+  const rows = pvPicked();
+  if (!rows.length) return;
+  ['poverty_rate_2025', 'child_poverty_rate_2025', 'median_household_income_2025', 'median_earnings', 'median_gross_rent', 'median_home_value'].forEach((k) => {
+    const m = pvMetrics[k];
+    const f = (v) => v == null ? 'n/a' : (m.short && v >= 100000 ? m.short(v) : m.fmt(v));
+    const med = d3.median(c.data, m.get);
+    const vals = rows.map((d) => m.get(d.r));
+    const max = (d3.max(vals.concat([med]).filter((v) => v != null)) || 1) * 1.05;
+    const p = document.createElement('div'); p.className = 'cb';
+    const h = document.createElement('h4'); h.textContent = m.label; p.append(h);
+    rows.forEach((d, i) => {
+      const v = vals[i];
+      const row = document.createElement('div'); row.className = 'cb-row';
+      const n = document.createElement('span'); n.className = 'cb-n'; n.textContent = pvShort(d.r); n.title = d.r.county + ', ' + d.r.state;
+      const tr = document.createElement('span'); tr.className = 'cb-t';
+      const fill = document.createElement('i'); fill.style.width = (v == null ? 0 : 100 * v / max) + '%'; fill.style.background = d.col;
+      const mk = document.createElement('b'); mk.className = 'cb-m'; mk.style.left = (100 * med / max) + '%';
+      tr.append(fill, mk);
+      const val = document.createElement('span'); val.className = 'cb-v'; val.textContent = f(v);
+      row.append(n, tr, val); p.append(row);
+    });
+    const foot = document.createElement('div'); foot.className = 'cb-f'; foot.textContent = 'Dashed line: typical US county, ' + f(med);
+    p.append(foot); el.append(p);
+  });
+});
+</script>
