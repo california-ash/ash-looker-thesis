@@ -1,0 +1,36 @@
+/* Design tokens the dashboard page expects from Claude's dashboard runtime,
+   set to match its look: serif type, white page, Clay palette, small size. */
+:root{
+  --font-anthropic-sans: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --color-fg:#1f1e1d;
+  --color-fg-muted:#5e5d59;
+  --color-bg:#ffffff;
+  --color-panel:#ffffff;
+  --color-border-line:#e6e3dc;
+  --color-ok:#2f7a4a;
+  --color-bad:#b5452f;
+  --cds-text-secondary:#5e5d59;
+  --cds-border:#e6e3dc;
+  --cds-chart-muted:#d6d2c8;
+  --cds-chart-grid:#eeebe4;
+  --cds-chart-axis:#8a877f;
+  --cds-surface-popover:#ffffff;
+  --cds-shadow-popover:0 6px 24px rgba(31,30,29,.14), 0 1px 3px rgba(31,30,29,.08);
+  --cds-radius:10px;
+  --cds-font-size-caption:12.5px;
+  --cds-font-size-body:15px;
+  --cds-font-size-heading:18px;
+  --cds-font-weight-medium:600;
+  --cds-gap-xs:4px; --cds-gap-sm:8px; --cds-gap-md:14px; --cds-gap-lg:20px; --cds-gap-xl:32px;
+  --cds-pad-xs:4px; --cds-pad-sm:8px; --cds-pad-md:12px; --cds-pad-lg:18px; --cds-pad-xl:32px;
+}
+html{background:var(--color-bg)}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);-webkit-font-smoothing:antialiased}
+#dash-root{max-width:1180px;margin:0 auto;padding:24px 20px 48px}
+#dash-root table{border-collapse:collapse;width:100%}
+#dash-root th,#dash-root td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:left;font-size:var(--cds-font-size-caption)}
+#dash-root select,#dash-root input,#dash-root button{font:inherit}
+.dash-skeleton{color:transparent!important;background:linear-gradient(90deg,#f1efea 25%,#e7e4dd 50%,#f1efea 75%);background-size:200% 100%;animation:pv-sk 1.2s infinite;border-radius:4px}
+@keyframes pv-sk{to{background-position:-200% 0}}
+.site-foot{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--color-fg-muted);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.site-foot a{color:inherit}

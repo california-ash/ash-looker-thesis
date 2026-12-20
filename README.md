@@ -1,6 +1,6 @@
 # Poverty index: a Looker thesis, rebuilt
 
-**Live dashboard:** [US poverty index by county](https://claude.ai/artifact/1oe46KcRdJhHbHjMX2je9J)
+**Live dashboard:** [US poverty index by county](https://california-ash.github.io/ash-looker-thesis/)
 
 This started as my Spring 2018 thesis project: a poverty index built in Looker that compared poverty, income, rent and home values across US counties and zip codes. In 2026 I rebuilt it as a standalone dashboard with current Census Bureau data, keeping the dashboard designs from the original presentation.
 
@@ -35,7 +35,9 @@ Add up to four counties to compare them, each in its own color.
 ## Repository layout
 
 - `*.lkml`: the original 2018 LookML project, kept as it was.
-- `rebuild/dashboard/index.html`: the dashboard page itself. It runs inside Claude's dashboard runtime, which supplies the data loading and the `dash` and `d3` helpers, so it won't run on its own as a plain web page.
+- `index.html`: the public page that GitHub Pages serves. It's built from the dashboard page by `rebuild/scripts/build_site.py`; edit the dashboard page, then run that script, rather than editing this file.
+- `rebuild/dashboard/index.html`: the dashboard page itself, written for Claude's dashboard runtime.
+- `rebuild/site/`: what lets that page run as a plain web page: `dash-shim.js` (data loading and the `dash` helpers), `theme.css` (colors, type and spacing) and a copy of d3.
 - `rebuild/data/`: the cleaned datasets and pre-drawn map shapes the dashboard uses.
 - `rebuild/scripts/`: the scripts that download and build them.
   - `fetch.sh` downloads the raw Census files.
