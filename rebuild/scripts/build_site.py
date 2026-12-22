@@ -31,6 +31,7 @@ shell = f"""<!DOCTYPE html>
 <div id="dash-root">
 {page}
 </div>
+<link rel="stylesheet" href="rebuild/site/mobile.css">
 <footer class="site-foot">
   <span>Design and build by <a href="https://ashcunningham.com">Ash Cunningham</a></span>
   <span>Data: U.S. Census Bureau (SAIPE 2016 &amp; 2025, ACS 2020–2024)</span>

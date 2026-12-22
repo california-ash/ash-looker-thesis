@@ -54,7 +54,7 @@
 .pv .controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center;margin:var(--cds-gap-sm) 0}
 .pv .controls label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);display:flex;gap:var(--cds-gap-xs);align-items:center}
 .pv .mapbox{position:relative;min-height:280px}
-.pv .mapbox svg{width:100%;height:auto;display:block;background:#fff;border-radius:var(--cds-radius);cursor:grab;touch-action:none}
+.pv .mapbox svg{width:100%;height:auto;display:block;background:#fff;border-radius:var(--cds-radius);cursor:grab;touch-action:pan-y}
 .pv .info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;margin-left:4px;vertical-align:middle;border:1px solid currentColor;border-radius:50%;background:none;color:var(--color-fg-muted);font:italic 600 11px/1 Georgia,serif;cursor:pointer}
 .pv .info:hover,.pv .info:focus-visible{color:#5338bb}
 .pv .infopop{margin:0;inset:auto;position:fixed;max-width:280px;padding:var(--cds-pad-md);background:var(--cds-surface-popover);color:var(--color-fg);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover);font-size:var(--cds-font-size-caption);line-height:1.45;text-align:left}
@@ -221,7 +221,7 @@
 
   <section class="card" id="map" data-embeddable>
     <h2>Every County</h2>
-    <p class="muted sub">Hover or tap a county for its numbers. Pick what to color by, and a state to zoom to. Click a county to open its dashboard. Zoom with the buttons, a pinch, or Ctrl or ⌘ and scroll, and drag to move around.</p>
+    <p class="muted sub">Hover or tap a county for its numbers. Pick what to color by, and a state to zoom to. Click a county to open its dashboard. Zoom with the buttons, a pinch, or Ctrl or ⌘ and scroll, and drag to move around (with two fingers on a phone).</p>
     <div class="controls">
       <label>Color by
         <select class="dash-select" id="metric" aria-label="Color the map by">
@@ -488,7 +488,7 @@ dash.draw('map', {
     const zg = svg.append('g');
     const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
     const zoom = d3.zoom().scaleExtent([1, 16])
-      .filter((ev) => (ev.type !== 'wheel' || ev.ctrlKey || ev.metaKey) && !ev.button)
+      .filter((ev) => ev.type === 'touchstart' ? ev.touches.length > 1 : (ev.type !== 'wheel' || ev.ctrlKey || ev.metaKey) && !ev.button)
       .on('zoom', (ev) => zg.attr('transform', ev.transform));
     svg.call(zoom).on('dblclick.zoom', null);
     const ctl = d3.select(el).append('div').attr('class', 'zoomctl');
@@ -988,6 +988,7 @@ dash.draw('cmpbars', (el) => {
 });
 </script>
 </div>
+<link rel="stylesheet" href="rebuild/site/mobile.css">
 <footer class="site-foot">
   <span>Design and build by <a href="https://ashcunningham.com">Ash Cunningham</a></span>
   <span>Data: U.S. Census Bureau (SAIPE 2016 &amp; 2025, ACS 2020–2024)</span>

@@ -1,0 +1,60 @@
+/* Phone layout for the public site. Loaded after the page's own styles. */
+@media (max-width: 640px) {
+  #dash-root { padding: 12px 12px 32px; }
+  .pv { gap: 20px; }
+  .pv .group { gap: 20px; }
+  .pv .card { padding: 14px 12px; }
+  .pv .hero { padding: 26px 18px; }
+  .pv .hero h1 { font-size: 30px; }
+  .pv .lede { font-size: 16px; }
+  .pv h2 { font-size: 21px; }
+  .pv .grouphead h2 { font-size: 26px; }
+
+  /* Form controls: 16px stops iPhones zooming in when you tap a field, and taller targets are easier to hit. */
+  .pv input, .pv select, .pv .cd-addbtn { font-size: 16px; min-height: 40px; box-sizing: border-box; }
+  .pv .controls { gap: 10px; }
+  .pv .controls label { width: 100%; justify-content: space-between; font-size: 14px; }
+  .pv .controls select { flex: 1; max-width: 70%; }
+  .pv .info { width: 24px; height: 24px; font-size: 12px; }
+  .pv .infopop { max-width: calc(100vw - 32px); }
+  .pv .ac-list li { padding: 11px 10px; }
+
+  /* Summary tiles: shorter cards so the three facts fit on about one screen. */
+  .pv .tiles { gap: 10px; }
+  .pv .tiles .card { padding: 12px; }
+  .pv .big { font-size: 34px; margin: 2px 0; }
+
+  /* Maps and charts: no empty space under them, bigger zoom buttons. */
+  .pv .mapbox, .pv .bc .smap { min-height: 0; }
+  .pv .scbox { min-height: 260px; }
+  .pv .rentbox { min-height: 220px; }
+  .pv .zoomctl { top: 4px; right: 4px; }
+  .pv .zoomctl button { width: 40px; height: 40px; font-size: 20px; }
+  .pv .legend { gap: 4px 8px; }
+  .pv .legend .sw { width: 18px; }
+
+  /* Highest-poverty table: keep County, State, Poverty 2025 and Change so it fits without sideways scrolling. */
+  #highest th:nth-child(4), #highest td:nth-child(4),
+  #highest th:nth-child(6), #highest td:nth-child(6) { display: none; }
+  #highest th, #highest td { padding: 9px 5px; font-size: 14px; }
+  #highest td:first-child, #highest th { white-space: normal; }
+  #highest th { vertical-align: bottom; }
+  .pv table.lt td, .pv table.lt th { font-size: 14px; padding: 7px 5px; }
+
+  /* County dashboard: full screen, with the four numbers in a 2 by 2 grid. */
+  .pv .cdash { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .pv .cd-head { padding: 12px 16px; }
+  .pv .cd-head h2 { font-size: 20px; }
+  .pv .cd-close { width: 40px; height: 40px; }
+  .pv .cd-body { padding: 14px 12px 28px; gap: 14px; }
+  .pv .cd-bar .finder { width: 100%; }
+  .pv .cd-bar .ac { width: 100%; }
+  .pv .cd-addbtn { width: 100%; }
+  .pv .lk { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pv .lk .tile { padding: 12px 6px; }
+  .pv .lk .val { font-size: 26px; }
+  .pv .lk .lab { font-size: 13px; line-height: 1.3; }
+  .pv .chip { font-size: 15px; }
+  .pv .chip button { min-width: 32px; min-height: 32px; }
+  .pv .cb-row { grid-template-columns: minmax(0, 10ch) 1fr 6ch; }
+}
